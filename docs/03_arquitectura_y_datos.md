@@ -19,7 +19,7 @@ flowchart TB
   PRO --> CON
   REP -.implementa.-> CON
   SER & CON --> MOD
-  REP --> FB[(Firebase: Auth, Firestore, Storage)]
+  REP --> FB[(Firebase: Auth, Firestore)]
 ```
 
 - Una pantalla nunca llama a Firebase: lee de un proveedor y este usa el contrato del repositorio. Así las pruebas usan repositorios falsos.
@@ -28,7 +28,7 @@ flowchart TB
 ```text
 lib/
 ├── main.dart
-├── nucleo/            tema, rutas, constantes
+├── nucleo/            tema y rutas
 ├── compartido/        los widgets del UI Kit
 ├── dominio/           modelos/ · servicios/ · contratos/
 ├── datos/             repositorios/
@@ -83,10 +83,12 @@ erDiagram
 - **Búsqueda:** Firestore no busca texto completo. Se consulta `terminosBusqueda` (palabras en minúsculas y sin acentos) y los demás filtros se aplican en la app, suficiente para unas decenas de productos.
 - **Seguridad:** cada usuario accede solo a sus subcolecciones y pedidos. Catálogo de solo lectura. Como no hay servidor propio, la app calcula el total y descuenta existencias; es aceptable con pago simulado, pero no con cobros reales.
 
-## Decisiones pendientes para la Fase 2
+## Decisiones de la Fase 2
 
-- **Imágenes:** Cloud Storage exige el [plan Blaze](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024), de pago por uso y con tarjeta registrada. Alternativa sin tarjeta: incluir las imágenes en la app, en `assets/`.
-- **Acceso con Apple:** requiere una cuenta de pago de Apple Developer (RF-06).
+- **Imágenes:** van dentro de la app, en `Images_productos/`, porque Cloud Storage exige el [plan Blaze](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024), de pago por uso y con tarjeta registrada.
+- **Fuentes:** van dentro de la app, en `assets/fuentes/`, en lugar de usar `google_fonts`, que las descarga al abrirla.
+- **Iconos:** `lucide_icons_flutter`, la familia que usa el UI Kit.
+- **Acceso con Apple (RF-06), pendiente:** requiere una cuenta de pago de Apple Developer.
 
 ## Entorno
 
@@ -95,7 +97,7 @@ erDiagram
 | Flutter | 3.47 o superior (creado con 3.50.4) |
 | Identificador Android | `com.soundock.tienda_soundock` |
 | Android mínimo | 8.0 (API 26) |
-| Paquetes de la Fase 2 | `provider`, `go_router`, `google_fonts`, `firebase_core`, `firebase_auth`, `cloud_firestore` |
+| Paquetes de la Fase 2 | `provider`, `go_router`, `lucide_icons_flutter`, `firebase_core`, `firebase_auth`, `cloud_firestore` |
 
 Material se importa desde `package:material_ui/material_ui.dart`; el import antiguo `package:flutter/material.dart` está [obsoleto desde Flutter 3.50](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
 

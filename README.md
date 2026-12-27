@@ -16,7 +16,11 @@ flutter devices
 flutter run
 ```
 
-Debe aparecer una pantalla oscura con el nombre SOUNDOCK.
+Por ahora, Inicio muestra una galería provisional con los componentes del UI Kit; la Fase 3 la reemplaza por la pantalla real.
+
+## Productos
+
+Las imágenes van en `Images_productos/` y los datos en `docs/productos.csv`, una fila por producto.
 
 ## Documentación
 
